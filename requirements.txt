@@ -1,0 +1,10 @@
+django
+cryptography
+django-otp
+qrcode
+django-allauth
+python-dotenv
+requests
+Pyjwt
+whitenoise
+psycopg2-binary>=2.9

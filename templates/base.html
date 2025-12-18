@@ -1,0 +1,133 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{% block title %}KeyCrypt{% endblock %}</title>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        />
+
+        <style>
+            /* =========================================
+           SISTEMA DE CORES (VARIÁVEIS CSS)
+           ========================================= */
+            :root {
+                /* Cores padrão (Modo Claro) */
+                --bg-color: #f4f6f8;
+                --surface-color: #ffffff;
+                --text-color: #333333;
+                --text-muted: #666666;
+                --border-color: #d1d5db;
+
+                --primary-color: #6a1b9a;
+                --primary-hover: #4a148c;
+                --danger-color: #dc3545;
+                --success-color: #28a745;
+                --info-color: #17a2b8;
+                --warning-color: #ffc107;
+
+                --focus-ring: 0 0 0 3px rgba(106, 27, 154, 0.4); /* Foco visível para acessibilidade */
+            }
+
+            /* Sobrescrita para Modo Escuro */
+            [data-theme="dark"] {
+                --bg-color: #121212;
+                --surface-color: #1e1e1e;
+                --text-color: #e0e0e0;
+                --text-muted: #aaaaaa;
+                --border-color: #2c2c2c;
+                --primary-color: #9c27b0; /* Um roxo mais claro para contraste no escuro */
+            }
+
+            /* =========================================
+           ESTILOS GERAIS DE ACESSIBILIDADE
+           ========================================= */
+            body {
+                font-family: "Inter", sans-serif;
+                background-color: var(--bg-color);
+                color: var(--text-color);
+                margin: 0;
+                line-height: 1.6;
+                transition:
+                    background-color 0.3s,
+                    color 0.3s;
+            }
+
+            /* Link para pular navegação (Só aparece quando focado via teclado) */
+            .skip-link {
+                position: absolute;
+                top: -40px;
+                left: 0;
+                background: var(--primary-color);
+                color: white;
+                padding: 8px;
+                z-index: 100;
+                text-decoration: none;
+                font-weight: bold;
+                transition: top 0.3s;
+            }
+            .skip-link:focus {
+                top: 0;
+            }
+
+            /* Foco visível grosso para navegação por teclado */
+            *:focus-visible {
+                outline: var(--focus-ring);
+                outline-offset: 2px;
+            }
+
+            /* Layout Container */
+            .container {
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 2rem;
+            }
+        </style>
+        {% block head %}{% endblock %}
+    </head>
+    <body>
+        <a href="#main-content" class="skip-link"
+            >Pular para o conteúdo principal</a
+        >
+
+        {% block content %} {% endblock %}
+
+        <script>
+            // Lógica do Tema (Salva no localStorage do navegador)
+            const toggleTheme = () => {
+                const html = document.documentElement;
+                const currentTheme = html.getAttribute("data-theme");
+                const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+                html.setAttribute("data-theme", newTheme);
+                localStorage.setItem("theme", newTheme);
+                updateToggleIcon(newTheme);
+            };
+
+            const updateToggleIcon = (theme) => {
+                const icon = document.getElementById("theme-icon");
+                if (icon) {
+                    icon.className =
+                        theme === "dark" ? "fas fa-sun" : "fas fa-moon";
+                }
+            };
+
+            // Carregar preferência salva
+            const savedTheme = localStorage.getItem("theme") || "dark"; // Padrão Dark se não houver salvo
+            document.documentElement.setAttribute("data-theme", savedTheme);
+
+            // Atualiza o ícone assim que a página carrega
+            document.addEventListener("DOMContentLoaded", () => {
+                updateToggleIcon(savedTheme);
+            });
+        </script>
+    </body>
+</html>
